@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --font-heading: 'Outfit', system-ui, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --background: 40 20% 97%;
+    --foreground: 0 0% 7%;
+    --card: 0 0% 100%;
+    --border: 0 0% 90%;
+  }
+
+  * { @apply border-grey-subtle; }
+
+  body {
+    @apply bg-cream text-charcoal font-body antialiased;
+    scroll-behavior: smooth;
+  }
+
+  ::selection { @apply bg-gold/20 text-charcoal; }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-cream; }
+  ::-webkit-scrollbar-thumb { @apply bg-charcoal/10 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-charcoal/20; }
+
+  /* Focus ring */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-gold ring-offset-2 ring-offset-cream rounded-lg;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply max-w-[1300px] mx-auto px-6 md:px-10;
+  }
+
+  .section-padding {
+    @apply py-section-sm md:py-section-md lg:py-section-lg;
+  }
+
+  .section-padding-sm {
+    @apply py-16 md:py-20 lg:py-24;
+  }
+
+  .glass {
+    @apply bg-white/70 backdrop-blur-xl border border-white/20 shadow-glass;
+  }
+
+  .glass-strong {
+    @apply bg-white/80 backdrop-blur-2xl border border-white/30 shadow-glass-lg;
+  }
+
+  .glass-card {
+    @apply bg-white/60 backdrop-blur-lg border border-white/10 shadow-glass;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .section-divider {
+    @apply relative;
+  }
+
+  .section-divider::after {
+    content: '';
+    @apply absolute bottom-0 left-1/2 -translate-x-1/2 w-[80%] max-w-[600px] h-px bg-gradient-to-r from-transparent via-grey-subtle to-transparent;
+  }
+
+  .shimmer-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-charcoal via-charcoal/80 to-charcoal bg-[length:200%_100%] animate-shimmer;
+  }
+
+  .gold-text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-br from-gold via-gold to-gold-hover;
+  }
+}
+
+@layer utilities {
+  .animate-delay-100 { animation-delay: 100ms; }
+  .animate-delay-150 { animation-delay: 150ms; }
+  .animate-delay-200 { animation-delay: 200ms; }
+  .animate-delay-300 { animation-delay: 300ms; }
+  .animate-delay-400 { animation-delay: 400ms; }
+  .animate-delay-500 { animation-delay: 500ms; }
+  .animate-delay-600 { animation-delay: 600ms; }
+  .animate-delay-700 { animation-delay: 700ms; }
+  .animate-delay-800 { animation-delay: 800ms; }
+  .animate-delay-1000 { animation-delay: 1000ms; }
+
+  .perspective-1000 { perspective: 1000px; }
+  .preserve-3d { transform-style: preserve-3d; }
+  .backface-hidden { backface-visibility: hidden; }
+
+  .bg-noise { background-image: var(--bg-noise); }
+}
